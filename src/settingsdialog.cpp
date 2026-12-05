@@ -301,6 +301,7 @@ void SettingsDialog::readSettings() {
   // General
   m_pUi->cbAutostart->setChecked(pSettings->getAutostart());
   m_pUi->lineEditCountryCode->setText(pSettings->getCountryCode());
+  m_pUi->lineEditAreaCode->setText(pSettings->getAreaCode());
   m_pUi->spinBoxMaxEntriesCallHistory->setValue(
       pSettings->getMaxEntriesCallHistory());
   m_pUi->spinBoxMaxDaysOfOldCalls->setValue(pSettings->getMaxDaysOfOldCalls());
@@ -421,6 +422,7 @@ void SettingsDialog::accept() {
 
   // General
   pSettings->setCountryCode(m_pUi->lineEditCountryCode->text().trimmed());
+  pSettings->setAreaCode(m_pUi->lineEditAreaCode->text().trimmed());
   pSettings->setPopupTimeout(m_pUi->spinBoxTimeout->value());
   pSettings->setMaxEntriesCallHistory(
       m_pUi->spinBoxMaxEntriesCallHistory->value());

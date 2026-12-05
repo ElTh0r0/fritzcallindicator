@@ -16,6 +16,8 @@ class Settings : public QObject {
   // General
   auto getCountryCode() const -> QString;
   void setCountryCode(QString sCountryCode);
+  auto getAreaCode() const -> QString;
+  void setAreaCode(const QString& sAreaCode);
   auto getPopupTimeout() const -> uint;
   void setPopupTimeout(const uint nPopupTimeout);
   auto getMaxDaysOfOldCalls() const -> uint;

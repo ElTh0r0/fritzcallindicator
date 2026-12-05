@@ -23,8 +23,7 @@ FritzCallIndicator::FritzCallIndicator(const QDir &sharePath)
     : m_sSharePath(sharePath.absolutePath()),
       m_pSettings(Settings::instance()) {
   qDebug() << Q_FUNC_INFO;
-  m_pNumberResolver =
-      new NumberResolver(m_sSharePath, m_pSettings->getCountryCode(), this);
+  m_pNumberResolver = new NumberResolver(m_sSharePath, this);
   m_pSettingsDialog =
       new SettingsDialog(m_pNumberResolver->getAvailableResolvers());
   this->loadTranslation(m_pSettings->getLanguage());
@@ -194,8 +193,8 @@ void FritzCallIndicator::onStateChanged(QTcpSocket::SocketState state) {
              << "- Port:" << m_pSettings->getCallMonitorPort();
 
     // Read call history and phone books after connection was re-/established
+    m_pNumberResolver->readPhonebooks();  // Initialize contacts before history!
     m_sListCallHistory = this->getCallHistory();
-    m_pNumberResolver->readPhonebooks();
 
     /*
     this->showMessage(QStringLiteral(APP_NAME),

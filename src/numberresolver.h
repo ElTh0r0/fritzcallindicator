@@ -15,10 +15,9 @@
 
 class NumberResolver : public QObject {
   Q_OBJECT
+
  public:
-  explicit NumberResolver(const QDir &sharePath,
-                          const QString &sLocalCountryCode,
-                          QObject *pParent = nullptr);
+  explicit NumberResolver(const QDir &sharePath, QObject *pParent = nullptr);
   auto resolveNumber(const QString &sNumber,
                      const QStringList &sListEnabledResolvers) const -> QString;
   auto getAvailableResolvers() const -> QHash<QString, QString>;
@@ -31,6 +30,7 @@ class NumberResolver : public QObject {
   void initAreaCodes(QDir sharePath);
 
   QString m_sLocalCountryCode;
+  QString m_sAreaCode;
   QHash<QString, QString> m_CountryCodes;
   QHash<QString, QHash<QString, QString>> m_AreaCodes;
   QHash<QString, QString> m_KnownContacts;

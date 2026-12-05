@@ -55,74 +55,74 @@
 <context>
     <name>FritzCallIndicator</name>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="93"/>
-        <location filename="../src/fritzcallindicator.cpp" line="470"/>
+        <location filename="../src/fritzcallindicator.cpp" line="95"/>
+        <location filename="../src/fritzcallindicator.cpp" line="472"/>
         <source>Call history</source>
         <translation>Anrufliste</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="98"/>
+        <location filename="../src/fritzcallindicator.cpp" line="100"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="103"/>
-        <location filename="../src/fritzcallindicator.cpp" line="579"/>
+        <location filename="../src/fritzcallindicator.cpp" line="105"/>
+        <location filename="../src/fritzcallindicator.cpp" line="581"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="108"/>
+        <location filename="../src/fritzcallindicator.cpp" line="110"/>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="172"/>
+        <location filename="../src/fritzcallindicator.cpp" line="174"/>
         <source>Connecting to &apos;%1:%2&apos; failed, because: &apos;%3&apos;</source>
         <translation>Verbindung zu &apos;%1:%2&apos; fehlgeschlagen, Fehler: &apos;%3&apos;</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="236"/>
+        <location filename="../src/fritzcallindicator.cpp" line="238"/>
         <source>Incoming call</source>
         <translation>Eingehender Anruf</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="238"/>
+        <location filename="../src/fritzcallindicator.cpp" line="240"/>
         <source>Incoming call to &apos;%1&apos;</source>
         <translation>Eingehender Anruf an &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="258"/>
+        <location filename="../src/fritzcallindicator.cpp" line="260"/>
         <source>Caller: &apos;%1&apos;</source>
         <translation>Anrufer: &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="480"/>
+        <location filename="../src/fritzcallindicator.cpp" line="482"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="483"/>
+        <location filename="../src/fritzcallindicator.cpp" line="485"/>
         <source>Time</source>
         <translation>Uhrzeit</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="485"/>
+        <location filename="../src/fritzcallindicator.cpp" line="487"/>
         <source>Name / Phone number</source>
         <translation>Name / Rufnummer</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="593"/>
+        <location filename="../src/fritzcallindicator.cpp" line="595"/>
         <source>License</source>
         <translation>Lizenz</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="596"/>
+        <location filename="../src/fritzcallindicator.cpp" line="598"/>
         <source>This application uses &lt;a href=&quot;https://invent.kde.org/frameworks/breeze-icons&quot;&gt;Breeze icons from KDE&lt;/a&gt;.</source>
         <translation>Diese Anwendung verwendet &lt;a href=&quot;https://invent.kde.org/frameworks/breeze-icons&quot;&gt;Breeze Symbole von KDE&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="600"/>
+        <location filename="../src/fritzcallindicator.cpp" line="602"/>
         <source>Translations</source>
         <translation>Übersetzungen</translation>
     </message>
@@ -229,13 +229,13 @@
         <translation>Allgemein</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="243"/>
+        <location filename="../src/settingsdialog.ui" line="260"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="496"/>
         <source>Host name:</source>
         <translation>Host-Name:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="202"/>
+        <location filename="../src/settingsdialog.ui" line="219"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="490"/>
         <source>Popup timeout (sec):</source>
         <translation>Anzeigezeit für Popups (sek):</translation>
@@ -259,203 +259,208 @@
         <translation>Ländercode:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="109"/>
+        <location filename="../src/settingsdialog.ui" line="69"/>
+        <source>Area code:</source>
+        <translation>Vorwahl:</translation>
+    </message>
+    <message>
+        <location filename="../src/settingsdialog.ui" line="126"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="486"/>
         <source>Call history:</source>
         <translation>Anrufliste:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="116"/>
+        <location filename="../src/settingsdialog.ui" line="133"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="487"/>
         <source>Max. number of calls:</source>
         <translation>Max. Anzahl der Anrufe:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="133"/>
+        <location filename="../src/settingsdialog.ui" line="150"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="488"/>
         <source>Show max. last X days:</source>
         <translation>Zeige nur die letzten X Tage:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="164"/>
+        <location filename="../src/settingsdialog.ui" line="181"/>
         <source>Show rejected calls:</source>
         <translation>Abgewiesene Anrufe anzeigen:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="185"/>
+        <location filename="../src/settingsdialog.ui" line="202"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="489"/>
         <source>Notification sound:</source>
         <translation>Benachrichtigungston:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="222"/>
+        <location filename="../src/settingsdialog.ui" line="239"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="491"/>
         <source>No popup for:</source>
         <translation>Keine Anrufbenachrichtigung für:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="229"/>
+        <location filename="../src/settingsdialog.ui" line="246"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="493"/>
         <source>If the caller name starts with the defined string(s), no popup will be shown</source>
         <translation>Wenn der Name des Anrufers mit einer der Zeichenfolgen beginnt, wird kein Popup angezeigt</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="237"/>
+        <location filename="../src/settingsdialog.ui" line="254"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="512"/>
         <source>Fritz!Box</source>
         <translation>Fritz!Box</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="260"/>
+        <location filename="../src/settingsdialog.ui" line="277"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="498"/>
         <source>Call monitor port:</source>
         <translation>Anrufmonitor Port:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="277"/>
+        <location filename="../src/settingsdialog.ui" line="294"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="499"/>
         <source>TR064 port:</source>
         <translation>TR064 Port:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="291"/>
+        <location filename="../src/settingsdialog.ui" line="308"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="500"/>
         <source>User name:</source>
         <translation>Benutzername:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="298"/>
+        <location filename="../src/settingsdialog.ui" line="315"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="502"/>
         <source>FRITZ!Box user with call list and phonebook access</source>
         <translation>Fritz!Box Benutzer mit Anruflisten- und Telefonbuchzugriff</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="305"/>
+        <location filename="../src/settingsdialog.ui" line="322"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="504"/>
         <source>Password:</source>
         <translation>Passwort:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="312"/>
+        <location filename="../src/settingsdialog.ui" line="329"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="506"/>
         <source>Attention: Password is not encrypted!</source>
         <translation>Achtung: Passwort wird nicht verschlüsselt!</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="66"/>
+        <location filename="../src/settingsdialog.ui" line="83"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="481"/>
         <source>Own phone numbers:</source>
         <translation>Eigene Rufnummern:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="89"/>
+        <location filename="../src/settingsdialog.ui" line="106"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="483"/>
         <source>Phone number</source>
         <translation>Telefonnummer</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="94"/>
+        <location filename="../src/settingsdialog.ui" line="111"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="485"/>
         <source>Description</source>
         <translation>Beschreibung</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="398"/>
+        <location filename="../src/settingsdialog.ui" line="415"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="513"/>
         <source>Thunderbird address books:</source>
         <translation>Thunderbird Adressbücher:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="349"/>
+        <location filename="../src/settingsdialog.ui" line="366"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="509"/>
         <source>Fritz!Box phone books:</source>
         <translation>Fritz!Box Telefonbücher:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="383"/>
+        <location filename="../src/settingsdialog.ui" line="400"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="511"/>
         <source>Phone book</source>
         <translation>Telefonbuch</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="517"/>
+        <location filename="../src/settingsdialog.ui" line="534"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="533"/>
         <source>Online number resolution:</source>
         <translation>Online-Rufnummernauflösung:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="410"/>
+        <location filename="../src/settingsdialog.ui" line="427"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="515"/>
         <source>Add Thunderbird address book</source>
         <translation>Thunderbird Adressbuch hinzufügen</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="150"/>
+        <location filename="../src/settingsdialog.ui" line="167"/>
         <source>Show outgoing calls:</source>
         <translation>Ausgehende Anrufe anzeigen:</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="322"/>
+        <location filename="../src/settingsdialog.ui" line="339"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="508"/>
         <source>Connection retry (sec):</source>
         <translation>Erneuter Verbindungsversuch (sek):</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="392"/>
+        <location filename="../src/settingsdialog.ui" line="409"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="538"/>
         <source>Additional number resolution</source>
         <translation>Zusätzliche Rufnummernauflösung</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="420"/>
+        <location filename="../src/settingsdialog.ui" line="437"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="518"/>
         <source>Remove selected Thunderbird address book</source>
         <translation>Ausgewähltes Thunderbird Adressbuch entfernen</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="439"/>
+        <location filename="../src/settingsdialog.ui" line="456"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="520"/>
         <source>CardDAV address book (e.g. Nextcloud):</source>
         <translation>CardDAV Adressbuch (z.B. Nextcloud):</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="468"/>
+        <location filename="../src/settingsdialog.ui" line="485"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="522"/>
         <source>CardDAV URL</source>
         <translation>CardDAV URL</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="473"/>
+        <location filename="../src/settingsdialog.ui" line="490"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="524"/>
         <source>User</source>
         <translation>Benutzer</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="478"/>
+        <location filename="../src/settingsdialog.ui" line="495"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="526"/>
         <source>Password</source>
         <translation>Passwort</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="488"/>
+        <location filename="../src/settingsdialog.ui" line="505"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="528"/>
         <source>Add CardDAV address book</source>
         <translation>CardDAV Adressbuch hinzufügen</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="498"/>
+        <location filename="../src/settingsdialog.ui" line="515"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="531"/>
         <source>Remove selected CardDAV address book</source>
         <translation>Ausgewähltes CardDAV Adressbuch entfernen</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="551"/>
+        <location filename="../src/settingsdialog.ui" line="568"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="535"/>
         <source>Online Service</source>
         <translation>Online-Dienst</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.ui" line="556"/>
+        <location filename="../src/settingsdialog.ui" line="573"/>
         <location filename="../build/Qt_6_Clang_Release/src/fritzcallindicator_autogen/include/ui_settingsdialog.h" line="537"/>
         <source>Country</source>
         <translation>Land</translation>
@@ -486,12 +491,12 @@
         <translation>Alle Dateien</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.cpp" line="546"/>
+        <location filename="../src/settingsdialog.cpp" line="561"/>
         <source>Please restart the application to apply the changes.</source>
         <translation>Die Anwendung muss neu gestartet werden, um die Änderungen zu übernehmen.</translation>
     </message>
     <message>
-        <location filename="../src/settingsdialog.cpp" line="604"/>
+        <location filename="../src/settingsdialog.cpp" line="619"/>
         <source>The program will keep running in the system tray. To terminate the program, choose &lt;b&gt;Quit&lt;/b&gt; in the context menu of the system tray entry.</source>
         <translation>Das Programm wird weiterhin in der Taskleiste ausgeführt. Um das Programm zu beenden, wählen Sie &lt;b&gt;Beenden&lt;/b&gt; im Kontextmenü des Systemtray-Eintrags.</translation>
     </message>

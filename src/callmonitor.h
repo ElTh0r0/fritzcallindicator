@@ -10,6 +10,7 @@
 
 class CallMonitor : public QObject {
   Q_OBJECT
+
  public:
   CallMonitor(QObject *pParent = nullptr) noexcept;
 

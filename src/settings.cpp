@@ -72,6 +72,16 @@ void Settings::setCountryCode(QString sCountryCode) {
 
 // ----------------------------------------------------------------------------
 
+auto Settings::getAreaCode() const -> QString {
+  return m_settings.value(QStringLiteral("AreaCode"), "").toString();
+}
+
+void Settings::setAreaCode(const QString &sAreaCode) {
+  m_settings.setValue(QStringLiteral("AreaCode"), sAreaCode);
+}
+
+// ----------------------------------------------------------------------------
+
 auto Settings::getPopupTimeout() const -> uint {
   return m_settings
       .value(QStringLiteral("PopupTimeout"), DEFAULT_POPUP_TIMEOUT_SEC)

@@ -9,6 +9,7 @@
 #include <QStandardPaths>
 
 #include "phonebooks/fritzphonebook.h"
+#include "settings.h"
 #ifdef FRITZ_USE_CARDDAV_ADDRESSBOOK
 #include "phonebooks/carddav.h"
 #endif
@@ -16,11 +17,10 @@
 #include "phonebooks/thunderbird.h"
 #endif
 
-NumberResolver::NumberResolver(const QDir &sharePath,
-                               const QString &sLocalCountryCode,
-                               QObject *pParent)
+NumberResolver::NumberResolver(const QDir &sharePath, QObject *pParent)
     : QObject(pParent),
-      m_sLocalCountryCode(sLocalCountryCode),
+      m_sLocalCountryCode(Settings::instance()->getCountryCode()),
+      m_sAreaCode(Settings::instance()->getAreaCode()),
       CSV_SEPARATOR(';') {
   qDebug() << Q_FUNC_INFO;
   this->initCountryCodes(sharePath);
@@ -180,6 +180,16 @@ auto NumberResolver::resolveNumber(
   sKnownCaller = m_KnownContacts.value(sPhoneNumber, QString());
   if (!sKnownCaller.isEmpty()) {
     return sKnownCaller;
+  }
+
+  // Consider any number without starting 0 as call in the home town
+  // Only needed for outgoing calls, add area code & check known contacts again
+  if (!sPhoneNumber.startsWith('0')) {
+    sPhoneNumber = m_sAreaCode + sPhoneNumber;
+    sKnownCaller = m_KnownContacts.value(sPhoneNumber, QString());
+    if (!sKnownCaller.isEmpty()) {
+      return sKnownCaller;
+    }
   }
 
   // Resolve country code

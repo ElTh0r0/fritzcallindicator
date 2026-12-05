@@ -11,6 +11,7 @@
 
 class OnlineResolvers : public QObject {
   Q_OBJECT
+
  public:
   explicit OnlineResolvers(QDir sharePath, QObject *pParent = nullptr);
   auto searchOnline(const QString &sNumber, const QString &sCountryCode,
