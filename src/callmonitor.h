@@ -31,7 +31,6 @@ class CallMonitor : public QObject {
                     const QString &sCallee);
 
  private slots:
-  void onConnected();
   void onError(QAbstractSocket::SocketError socketError);
   void onReadyRead();
 

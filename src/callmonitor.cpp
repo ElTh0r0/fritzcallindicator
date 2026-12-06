@@ -9,8 +9,15 @@
 CallMonitor::CallMonitor(QObject *pParent) noexcept : QObject(pParent) {
   qDebug() << Q_FUNC_INFO;
   m_pSocket = new QTcpSocket(this);
-  connect(m_pSocket, &QTcpSocket::disconnected, this,
-          &CallMonitor::onConnected);
+  connect(m_pSocket, &QTcpSocket::disconnected, this, [this] {
+    // Delay reconnect
+    QTimer::singleShot(m_nRetryInterval * 1000, this, [this] {
+      if (!m_sHostName.isEmpty() &&
+          m_pSocket->state() == QTcpSocket::SocketState::UnconnectedState) {
+        reconnect();
+      }
+    });
+  });
   connect(m_pSocket, &QTcpSocket::errorOccurred, this, &CallMonitor::onError);
   connect(m_pSocket, &QTcpSocket::stateChanged, this,
           &CallMonitor::stateChanged);
@@ -45,11 +52,6 @@ void CallMonitor::disconnectFrom() noexcept {
   m_sHostName.clear();
   m_nPortNumber = 0;
 }
-
-// ----------------------------------------------------------------------------
-// ----------------------------------------------------------------------------
-
-void CallMonitor::onConnected() {}
 
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
