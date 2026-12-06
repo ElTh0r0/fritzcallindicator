@@ -7,6 +7,7 @@
 #define FRITZPHONEBOOK_H_
 
 #include <QDir>
+#include <QHash>
 #include <QObject>
 #include <QStringList>
 

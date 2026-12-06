@@ -4,6 +4,7 @@
 #include "settings.h"
 
 #include <QGuiApplication>
+#include <QHash>
 #include <QPalette>
 #include <QStandardPaths>
 

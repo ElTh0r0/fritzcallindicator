@@ -5,6 +5,7 @@
 #define SETTINGS_H_
 
 #include <QDir>
+#include <QMap>
 #include <QSettings>
 
 class Settings : public QObject {

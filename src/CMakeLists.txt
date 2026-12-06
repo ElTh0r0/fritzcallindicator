@@ -34,19 +34,19 @@ target_compile_definitions(fritzcallindicator
 if(${Qt6Core_VERSION} VERSION_GREATER_EQUAL "6.5.0")
     target_compile_definitions(fritzcallindicator
         PRIVATE
-            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_UP_TO=0x060b00>
+            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_UP_TO=0x060c00>
     )
 else() # Macro deprecated with Qt 6.5
     target_compile_definitions(fritzcallindicator
         PRIVATE
-            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_BEFORE=0x060b00>
+            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_BEFORE=0x060c00>
     )
 endif()
 # Macro added with Qt 6.8
 if(${Qt6Core_VERSION} VERSION_GREATER_EQUAL "6.8.0")
     target_compile_definitions(fritzcallindicator
         PRIVATE
-            $<$<CONFIG:DEBUG>:QT_ENABLE_STRICT_MODE_UP_TO=0x060b00>
+            $<$<CONFIG:DEBUG>:QT_ENABLE_STRICT_MODE_UP_TO=0x060c00>
     )
 endif()
 
