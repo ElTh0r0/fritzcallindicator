@@ -41,9 +41,8 @@ class FritzCallIndicator : public QObject {
   void createActions();
   void createTrayIcon();
   void loadTranslation(const QString &sLang);
-  static auto switchTranslator(QTranslator *translator, const QString &sFile,
-                               const QString &sPath = QLatin1String(""))
-      -> bool;
+  static bool switchTranslator(QTranslator *translator, const QString &sFile,
+                               const QString &sPath = QLatin1String(""));
   void showInfoBox();
 
   void onErrorOccured(QTcpSocket::SocketError, const QString &sErrorMessage);

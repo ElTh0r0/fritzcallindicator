@@ -155,9 +155,8 @@ void NumberResolver::readPhonebooks() {
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto NumberResolver::resolveNumber(
-    const QString &sNumber, const QStringList &sListEnabledResolvers) const
-    -> QString {
+const QString NumberResolver::resolveNumber(
+    const QString &sNumber, const QStringList &sListEnabledResolvers) const {
   bool bLocalCall(false);
   QString sCountryCode;
   QString sCountryName(tr("Unknown country"));
@@ -246,7 +245,7 @@ auto NumberResolver::resolveNumber(
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto NumberResolver::getAvailableResolvers() const -> QHash<QString, QString> {
+const QHash<QString, QString> NumberResolver::getAvailableResolvers() const {
 #ifdef FRITZ_USE_ONLINE_RESOLVERS
   return m_pOnlineResolvers->getAvailableResolvers();
 #endif

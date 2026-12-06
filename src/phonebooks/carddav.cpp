@@ -23,7 +23,7 @@ CardDAV *CardDAV::instance() {
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto CardDAV::getContacts() -> const QHash<QString, QString> {
+const QHash<QString, QString> CardDAV::getContacts() {
   m_PhoneNumbers.clear();
 
   for (const auto &addressbook :
@@ -48,8 +48,8 @@ auto CardDAV::getContacts() -> const QHash<QString, QString> {
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto CardDAV::sendReportRequest(const QUrl &url, const QString &sUsername,
-                                const QString &sAppPassword) -> QByteArray {
+QByteArray CardDAV::sendReportRequest(const QUrl &url, const QString &sUsername,
+                                      const QString &sAppPassword) {
   QByteArray authHeader =
       "Basic " +
       QByteArray(QString("%1:%2").arg(sUsername, sAppPassword).toUtf8())

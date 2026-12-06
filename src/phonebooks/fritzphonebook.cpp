@@ -37,7 +37,7 @@ FritzPhonebook *FritzPhonebook::instance() {
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto FritzPhonebook::getContacts() -> const QHash<QString, QString> {
+const QHash<QString, QString> FritzPhonebook::getContacts() {
   QHash<QString, QString> tmpContacts;
   QHash<QString, QString> PhoneNumbers;
 

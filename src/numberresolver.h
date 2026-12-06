@@ -18,9 +18,9 @@ class NumberResolver : public QObject {
 
  public:
   explicit NumberResolver(const QDir &sharePath, QObject *pParent = nullptr);
-  auto resolveNumber(const QString &sNumber,
-                     const QStringList &sListEnabledResolvers) const -> QString;
-  auto getAvailableResolvers() const -> QHash<QString, QString>;
+  const QString resolveNumber(const QString &sNumber,
+                              const QStringList &sListEnabledResolvers) const;
+  const QHash<QString, QString> getAvailableResolvers() const;
 
  public slots:
   void readPhonebooks();

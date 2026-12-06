@@ -557,9 +557,9 @@ void FritzCallIndicator::loadTranslation(const QString &sLang) {
 // ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
 
-auto FritzCallIndicator::switchTranslator(QTranslator *translator,
+bool FritzCallIndicator::switchTranslator(QTranslator *translator,
                                           const QString &sFile,
-                                          const QString &sPath) -> bool {
+                                          const QString &sPath) {
   qApp->removeTranslator(translator);
   if (translator->load(sFile, sPath)) {
     qApp->installTranslator(translator);

@@ -14,13 +14,14 @@ class OnlineResolvers : public QObject {
 
  public:
   explicit OnlineResolvers(QDir sharePath, QObject *pParent = nullptr);
-  auto searchOnline(const QString &sNumber, const QString &sCountryCode,
-                    const QStringList &sListEnabledResolvers) -> QString;
-  auto getAvailableResolvers() const -> QHash<QString, QString>;
+  const QString searchOnline(const QString &sNumber,
+                             const QString &sCountryCode,
+                             const QStringList &sListEnabledResolvers);
+  const QHash<QString, QString> getAvailableResolvers() const;
 
  private:
-  auto parseReply(const QString &sReply,
-                  const QHash<QString, QString> &resolver) -> QString;
+  const QString parseReply(const QString &sReply,
+                           const QHash<QString, QString> &resolver);
 
   QHash<QString, QHash<QString, QString>> m_Resolvers;
   QHash<QString, QString> m_ResolverList;

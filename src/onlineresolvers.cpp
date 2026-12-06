@@ -92,17 +92,16 @@ OnlineResolvers::OnlineResolvers(QDir sharePath, QObject *pParent)
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto OnlineResolvers::getAvailableResolvers() const -> QHash<QString, QString> {
+const QHash<QString, QString> OnlineResolvers::getAvailableResolvers() const {
   return m_ResolverList;
 }
 
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto OnlineResolvers::searchOnline(const QString &sNumber,
-                                   const QString &sCountryCode,
-                                   const QStringList &sListEnabledResolvers)
-    -> QString {
+const QString OnlineResolvers::searchOnline(
+    const QString &sNumber, const QString &sCountryCode,
+    const QStringList &sListEnabledResolvers) {
   for (auto it = m_Resolvers.constBegin(); it != m_Resolvers.constEnd(); ++it) {
     const QString &sKey = it.key();
     const QHash<QString, QString> &resolver = it.value();
@@ -149,9 +148,8 @@ auto OnlineResolvers::searchOnline(const QString &sNumber,
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto OnlineResolvers::parseReply(const QString &sReply,
-                                 const QHash<QString, QString> &resolver)
-    -> QString {
+const QString OnlineResolvers::parseReply(
+    const QString &sReply, const QHash<QString, QString> &resolver) {
   QRegularExpressionMatch match;
   // qDebug() << resolver.value(QStringLiteral("NameRegExp"), "");
   QRegularExpression regexp(resolver.value(QStringLiteral("NameRegExp"), ""));

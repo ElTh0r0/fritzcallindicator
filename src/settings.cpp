@@ -52,7 +52,7 @@ Settings::Settings(QObject *pParent)
 // ----------------------------------------------------------------------------
 // General
 
-auto Settings::getCountryCode() const -> QString {
+QString Settings::getCountryCode() const {
   return m_settings.value(QStringLiteral("CountryCode"), DEFAULT_COUNTRY_CODE)
       .toString();
 }
@@ -73,7 +73,7 @@ void Settings::setCountryCode(QString sCountryCode) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getAreaCode() const -> QString {
+QString Settings::getAreaCode() const {
   return m_settings.value(QStringLiteral("AreaCode"), "").toString();
 }
 
@@ -83,7 +83,7 @@ void Settings::setAreaCode(const QString &sAreaCode) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getPopupTimeout() const -> uint {
+uint Settings::getPopupTimeout() const {
   return m_settings
       .value(QStringLiteral("PopupTimeout"), DEFAULT_POPUP_TIMEOUT_SEC)
       .toUInt();
@@ -95,7 +95,7 @@ void Settings::setPopupTimeout(const uint nPopupTimeout) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getMaxDaysOfOldCalls() const -> uint {
+uint Settings::getMaxDaysOfOldCalls() const {
   return m_settings
       .value(QStringLiteral("MaxDaysOfOldCalls"), DEFAULT_MAX_DAYS_OLD_CALLS)
       .toUInt();
@@ -107,7 +107,7 @@ void Settings::setMaxDaysOfOldCalls(const uint nMaxDays) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getMaxEntriesCallHistory() const -> uint {
+uint Settings::getMaxEntriesCallHistory() const {
   return m_settings
       .value(QStringLiteral("MaxEntriesCallHistory"), DEFAULT_MAX_CALL_HISTORY)
       .toUInt();
@@ -119,7 +119,7 @@ void Settings::setMaxEntriesCallHistory(const uint nMaxEntries) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getShowOutgoingCallsInHistory() const -> bool {
+bool Settings::getShowOutgoingCallsInHistory() const {
   return m_settings
       .value(QStringLiteral("ShowOutgoingCallsInHistory"),
              DEFAULT_SHOW_OUTGOING_IN_HISTORY)
@@ -133,7 +133,7 @@ void Settings::setShowOutgoingCallsInHistory(const bool bShowOutgoing) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getShowRejectedCallsInHistory() const -> bool {
+bool Settings::getShowRejectedCallsInHistory() const {
   return m_settings
       .value(QStringLiteral("ShowRejectedCallsInHistory"),
              DEFAULT_SHOW_REJECTED_IN_HISTORY)
@@ -147,7 +147,7 @@ void Settings::setShowRejectedCallsInHistory(const bool bShowRejected) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getAutostart() const -> bool {
+bool Settings::getAutostart() const {
   return m_settings.value(QStringLiteral("Autostart"), DEFAULT_AUTOSTART)
       .toBool();
 }
@@ -210,7 +210,7 @@ void Settings::setAutostart(const bool bAutostart) {
 #endif
 }
 
-auto Settings::isAutostartEnabled() const -> bool {
+bool Settings::isAutostartEnabled() const {
   bool bEnabled = false;
 
 #if defined(Q_OS_UNIX)
@@ -232,7 +232,7 @@ auto Settings::isAutostartEnabled() const -> bool {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getNotificationSound() const -> QString {
+QString Settings::getNotificationSound() const {
   QString sFile(
       m_settings.value(QStringLiteral("NotificationSound"), "").toString());
   if (!QFile::exists(sFile)) {
@@ -252,7 +252,7 @@ void Settings::setNotificationSound(const QString &sNotificationSound) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getIgnoredCallers() const -> QStringList {
+QStringList Settings::getIgnoredCallers() const {
   return m_settings.value(QStringLiteral("IgnoredCallers"), QStringList())
       .toStringList();
 }
@@ -267,7 +267,7 @@ void Settings::setIgnoredCallers(const QStringList &sListIgnoredCallers) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getRequestTimeout() const -> uint {
+uint Settings::getRequestTimeout() const {
   return m_settings
       .value(QStringLiteral("RequestTimeout"), DEFAULT_REQUEST_TIMEOUT_MSEC)
       .toUInt();
@@ -277,7 +277,7 @@ auto Settings::getRequestTimeout() const -> uint {
 // ----------------------------------------------------------------------------
 // FritzBox
 
-auto Settings::getHostName() const -> QString {
+QString Settings::getHostName() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("HostName"),
              DEFAULT_HOST_NAME)
@@ -291,7 +291,7 @@ void Settings::setHostName(const QString &sHostName) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getCallMonitorPort() const -> uint {
+uint Settings::getCallMonitorPort() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("CallMonitorPort"),
              DEFAULT_CALL_MONITOR_PORT)
@@ -305,7 +305,7 @@ void Settings::setCallMonitorPort(const uint nCallMonitorPort) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getTR064Port() const -> uint {
+uint Settings::getTR064Port() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("TR064Port"),
              DEFAULT_TR064_PORT)
@@ -319,7 +319,7 @@ void Settings::setTR064Port(const uint nTR064Port) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getFritzUser() const -> QString {
+QString Settings::getFritzUser() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("FritzUser"), "")
       .toString();
@@ -332,7 +332,7 @@ void Settings::setFritzUser(const QString &sUser) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getFritzPassword() const -> QString {
+QString Settings::getFritzPassword() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("FritzPassword"), "")
       .toString();
@@ -345,7 +345,7 @@ void Settings::setFritzPassword(const QString &sPassword) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getRetryInterval() const -> uint {
+uint Settings::getRetryInterval() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("RetryInterval"),
              DEFAULT_RETRY_INTERVAL_SEC)
@@ -359,7 +359,7 @@ void Settings::setRetryInterval(const uint nRetryInterval) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getEnabledFritzPhonebooks() -> const QStringList {
+const QStringList Settings::getEnabledFritzPhonebooks() const {
   return m_settings
       .value(GROUP_FRITZBOX + "/" + QStringLiteral("PhoneBooks"), QStringList())
       .toStringList();
@@ -375,7 +375,7 @@ void Settings::setEnabledFritzPhonebooks(
 // ----------------------------------------------------------------------------
 // NumberResolvers
 
-auto Settings::getTbAddressbooks() -> const QStringList {
+const QStringList Settings::getTbAddressbooks() const {
   return m_settings
       .value(GROUP_NUMBER_RESOLVERS + "/" + QStringLiteral("TbAddressbooks"),
              QStringList())
@@ -390,8 +390,7 @@ void Settings::setTbAddressbooks(const QStringList &sListTbAddressbooks) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getCardDavAddressbooks()
-    -> const QList<QHash<QString, QString>> {
+const QList<QHash<QString, QString>> Settings::getCardDavAddressbooks() {
   QList<QHash<QString, QString>> addressbooks;
   int size = m_settings.beginReadArray(QStringLiteral("CardDAV"));
   for (int row = 0; row < size; ++row) {
@@ -431,7 +430,7 @@ void Settings::setCardDavAddressbooks(
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getEnabledOnlineResolvers() const -> QStringList {
+const QStringList Settings::getEnabledOnlineResolvers() const {
   return m_settings
       .value(GROUP_NUMBER_RESOLVERS + "/" + QStringLiteral("OnlineResolvers"),
              QStringList())
@@ -449,7 +448,7 @@ void Settings::setEnabledOnlineResolvers(
 // ----------------------------------------------------------------------------
 // PhoneNumbers
 
-auto Settings::getMaxOwnNumbers() const -> uint {
+uint Settings::getMaxOwnNumbers() const {
   return m_settings
       .value(GROUP_PHONE_NUMBERS + "/" + QStringLiteral("MaxNumbers"),
              DEFAULT_MAX_OWN_NUMBERS)
@@ -463,7 +462,7 @@ void Settings::setMaxOwnNumbers(const uint nMaxOwnNumbers) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::getOwnNumbers() -> const QMap<QString, QString> {
+const QMap<QString, QString> Settings::getOwnNumbers() {
   m_OwnNumbers.clear();
 
   for (uint i = 1; i < this->getMaxOwnNumbers() + 1; i++) {
@@ -523,7 +522,7 @@ void Settings::setOwnNumbers(const QMap<QString, QString> &ownNumbers) {
 
 // ----------------------------------------------------------------------------
 
-auto Settings::resolveOwnNumber(const QString &sNumber) const -> QString {
+QString Settings::resolveOwnNumber(const QString &sNumber) const {
   return m_OwnNumbers.value(sNumber, "");
 }
 
@@ -531,7 +530,7 @@ auto Settings::resolveOwnNumber(const QString &sNumber) const -> QString {
 // ----------------------------------------------------------------------------
 // Misc
 
-auto Settings::getLanguage() -> const QString {
+const QString Settings::getLanguage() {
 #ifdef Q_OS_UNIX
   QByteArray lang = qgetenv("LANG");
   if (!lang.isEmpty()) {
@@ -541,7 +540,7 @@ auto Settings::getLanguage() -> const QString {
   return QLocale::system().name();
 }
 
-auto Settings::getIconTheme() -> const QString {
+const QString Settings::getIconTheme() {
   QString sIconTheme;
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)

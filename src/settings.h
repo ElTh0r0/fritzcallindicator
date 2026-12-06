@@ -15,63 +15,63 @@ class Settings : public QObject {
   static Settings* instance();
 
   // General
-  auto getCountryCode() const -> QString;
+  QString getCountryCode() const;
   void setCountryCode(QString sCountryCode);
-  auto getAreaCode() const -> QString;
+  QString getAreaCode() const;
   void setAreaCode(const QString& sAreaCode);
-  auto getPopupTimeout() const -> uint;
+  uint getPopupTimeout() const;
   void setPopupTimeout(const uint nPopupTimeout);
-  auto getMaxDaysOfOldCalls() const -> uint;
+  uint getMaxDaysOfOldCalls() const;
   void setMaxDaysOfOldCalls(const uint nMaxDays);
-  auto getMaxEntriesCallHistory() const -> uint;
+  uint getMaxEntriesCallHistory() const;
   void setMaxEntriesCallHistory(const uint nMaxEntries);
-  auto getShowOutgoingCallsInHistory() const -> bool;
+  bool getShowOutgoingCallsInHistory() const;
   void setShowOutgoingCallsInHistory(const bool bShowOutgoing);
-  auto getShowRejectedCallsInHistory() const -> bool;
+  bool getShowRejectedCallsInHistory() const;
   void setShowRejectedCallsInHistory(const bool bShowRejected);
-  auto getAutostart() const -> bool;
+  bool getAutostart() const;
   void setAutostart(const bool bAutostart);
-  auto isAutostartEnabled() const -> bool;
-  auto getNotificationSound() const -> QString;
+  bool isAutostartEnabled() const;
+  QString getNotificationSound() const;
   void setNotificationSound(const QString& sNotificationSound);
-  auto getIgnoredCallers() const -> QStringList;
+  QStringList getIgnoredCallers() const;
   void setIgnoredCallers(const QStringList& sListIgnoredCallers);
-  auto getRequestTimeout() const -> uint;
+  uint getRequestTimeout() const;
 
   // FritzBox
-  auto getHostName() const -> QString;
+  QString getHostName() const;
   void setHostName(const QString& sHostName);
-  auto getCallMonitorPort() const -> uint;
+  uint getCallMonitorPort() const;
   void setCallMonitorPort(const uint nCallMonitorPort);
-  auto getTR064Port() const -> uint;
+  uint getTR064Port() const;
   void setTR064Port(const uint nTR064Port);
-  auto getFritzUser() const -> QString;
+  QString getFritzUser() const;
   void setFritzUser(const QString& sUser);
-  auto getFritzPassword() const -> QString;
+  QString getFritzPassword() const;
   void setFritzPassword(const QString& sPassword);
-  auto getRetryInterval() const -> uint;
+  uint getRetryInterval() const;
   void setRetryInterval(const uint nRetryInterval);
-  auto getEnabledFritzPhonebooks() -> const QStringList;
+  const QStringList getEnabledFritzPhonebooks() const;
   void setEnabledFritzPhonebooks(const QStringList& sListFritzPhonebooks);
 
   // NumberResolvers
-  auto getTbAddressbooks() -> const QStringList;
+  const QStringList getTbAddressbooks() const;
   void setTbAddressbooks(const QStringList& sListTbAddressbooks);
-  auto getCardDavAddressbooks() -> const QList<QHash<QString, QString>>;
+  const QList<QHash<QString, QString>> getCardDavAddressbooks();
   void setCardDavAddressbooks(
       const QList<QHash<QString, QString>>& addressbooks);
-  auto getEnabledOnlineResolvers() const -> QStringList;
+  const QStringList getEnabledOnlineResolvers() const;
   void setEnabledOnlineResolvers(const QStringList& sListOnlineResolvers);
 
   // PhoneNumbers
-  auto getMaxOwnNumbers() const -> uint;
+  uint getMaxOwnNumbers() const;
   void setMaxOwnNumbers(const uint nMaxOwnNumbers);
-  auto getOwnNumbers() -> const QMap<QString, QString>;
+  const QMap<QString, QString> getOwnNumbers();
   void setOwnNumbers(const QMap<QString, QString>& ownNumbers);
-  auto resolveOwnNumber(const QString& sNumber) const -> QString;
+  QString resolveOwnNumber(const QString& sNumber) const;
 
-  static auto getLanguage() -> const QString;
-  static auto getIconTheme() -> const QString;
+  static const QString getLanguage();
+  static const QString getIconTheme();
 
  private:
   explicit Settings(QObject* pParent = nullptr);

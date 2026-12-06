@@ -567,7 +567,7 @@ void SettingsDialog::accept() {
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto SettingsDialog::getThunderbirdProfilePath() -> const QString {
+const QString SettingsDialog::getThunderbirdProfilePath() {
   QString sTbPath =
       QStandardPaths::locate(QStandardPaths::HomeLocation, ".thunderbird",
                              QStandardPaths::LocateDirectory);

@@ -12,13 +12,13 @@ class CardDAV : public QObject {
 
  public:
   static CardDAV *instance();
-  auto getContacts() -> const QHash<QString, QString>;
+  const QHash<QString, QString> getContacts();
 
  private:
   explicit CardDAV(QObject *pParent = nullptr);
 
-  auto sendReportRequest(const QUrl &url, const QString &sUsername,
-                         const QString &sAppPassword) -> QByteArray;
+  QByteArray sendReportRequest(const QUrl &url, const QString &sUsername,
+                               const QString &sAppPassword);
   void extractNumber(const QByteArray &xmlData,
                      const QString &sLocalCountryCode);
 

@@ -17,7 +17,7 @@ class FritzPhonebook : public QObject {
  public:
   static FritzPhonebook *instance();
 
-  auto getContacts() -> const QHash<QString, QString>;
+  const QHash<QString, QString> getContacts();
   const QStringList getPhonebookList();
 
  private:

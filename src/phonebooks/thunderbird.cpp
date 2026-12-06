@@ -24,7 +24,7 @@ Thunderbird *Thunderbird::instance() {
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
-auto Thunderbird::getContacts() -> const QHash<QString, QString> {
+const QHash<QString, QString> Thunderbird::getContacts() {
   m_PhoneNumbers.clear();
 
   for (const auto &addressbook : Settings::instance()->getTbAddressbooks()) {

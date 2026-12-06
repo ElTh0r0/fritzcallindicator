@@ -53,7 +53,7 @@ class SettingsDialog : public QDialog {
 #endif
   void initFritzPhonebooks();
   void readSettings();
-  auto getThunderbirdProfilePath() -> const QString;
+  const QString getThunderbirdProfilePath();
 
   Ui::SettingsDialog *m_pUi;
   QStringList m_sListEnabledFritzPhoneBooks;

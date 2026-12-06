@@ -13,7 +13,7 @@ class Thunderbird : public QObject {
 
  public:
   static Thunderbird *instance();
-  auto getContacts() -> const QHash<QString, QString>;
+  const QHash<QString, QString> getContacts();
 
  private:
   explicit Thunderbird(QObject *pParent = nullptr);
