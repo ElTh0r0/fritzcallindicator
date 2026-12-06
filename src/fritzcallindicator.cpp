@@ -46,6 +46,8 @@ FritzCallIndicator::FritzCallIndicator(const QDir &sharePath)
           &FritzCallIndicator::onIncomingCall);
   connect(m_pCallMonitor, &CallMonitor::outgoingCall, this,
           &FritzCallIndicator::onOutgoingCall);
+  connect(m_pCallMonitor, &CallMonitor::connectionChecked, this,
+          &FritzCallIndicator::onConnectionChecked);
   connect(m_pSettingsDialog, &SettingsDialog::changedConnectionSettings,
           m_pCallMonitor, &CallMonitor::connectTo);
 
@@ -95,6 +97,12 @@ void FritzCallIndicator::createActions() {
   connect(m_pShowCallHistory, &QAction::triggered, this,
           &FritzCallIndicator::showCallHistory);
 
+  m_pCheckConnection =
+      new QAction(QIcon::fromTheme(QStringLiteral("network-connect")),
+                  tr("Test connection"), this);
+  connect(m_pCheckConnection, &QAction::triggered, this,
+          [this] { m_pCallMonitor->checkConnection(); });
+
   m_pShowSettingsDialog = new QAction(
       QIcon::fromTheme(QStringLiteral("configure")), tr("Settings"), this);
   connect(m_pShowSettingsDialog, &QAction::triggered, m_pSettingsDialog,
@@ -117,6 +125,7 @@ void FritzCallIndicator::createTrayIcon() {
   qDebug() << Q_FUNC_INFO;
   m_pTrayIconMenu = new QMenu();
   m_pTrayIconMenu->addAction(m_pShowCallHistory);
+  m_pTrayIconMenu->addAction(m_pCheckConnection);
   m_pTrayIconMenu->addAction(m_pShowSettingsDialog);
   m_pTrayIconMenu->addAction(m_pShowInfoBox);
   m_pTrayIconMenu->addSeparator();
@@ -527,6 +536,26 @@ void FritzCallIndicator::showCallHistory() {
   m_pCallHistoryDialog->show();
   m_pCallHistoryDialog->raise();
   m_pCallHistoryDialog->activateWindow();
+}
+
+// ----------------------------------------------------------------------------
+// ----------------------------------------------------------------------------
+
+void FritzCallIndicator::onConnectionChecked(const bool bAlive) {
+  if (bAlive) {
+    this->showMessage(tr("Connection test"),
+                      tr("Connection to '%1:%2' is alive.")
+                          .arg(m_pSettings->getHostName())
+                          .arg(m_pSettings->getCallMonitorPort()),
+                      m_pSettings->getPopupTimeout(),
+                      QSystemTrayIcon::Information);
+  } else {
+    this->showMessage(tr("Connection test"),
+                      tr("Connection to '%1:%2' failed – reconnecting ...")
+                          .arg(m_pSettings->getHostName())
+                          .arg(m_pSettings->getCallMonitorPort()),
+                      m_pSettings->getPopupTimeout(), QSystemTrayIcon::Warning);
+  }
 }
 
 // ----------------------------------------------------------------------------

@@ -127,3 +127,27 @@ void CallMonitor::onReadyRead() {
     parseAndSignal(line);
   }
 }
+
+// ----------------------------------------------------------------------------
+// ----------------------------------------------------------------------------
+
+void CallMonitor::checkConnection() {
+  qDebug() << Q_FUNC_INFO;
+
+  auto *pProbe = new QTcpSocket(this);
+  connect(pProbe, &QTcpSocket::connected, this, [this, pProbe] {
+    pProbe->abort();
+    pProbe->deleteLater();
+    emit connectionChecked(true);
+  });
+  connect(pProbe, &QTcpSocket::errorOccurred, this, [this, pProbe] {
+    pProbe->deleteLater();
+    emit connectionChecked(false);
+    // Kill existing but maybe broken connection and reconnect
+    m_pSocket->abort();
+    QTimer::singleShot(0, this, [this] { reconnect(); });
+  });
+
+  pProbe->connectToHost(m_sHostName, m_nPortNumber);
+  QTimer::singleShot(3000, pProbe, [pProbe] { pProbe->abort(); });  // Timeout
+}

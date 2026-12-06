@@ -4,12 +4,12 @@
 <context>
     <name>CallMonitor</name>
     <message>
-        <location filename="../src/callmonitor.cpp" line="77"/>
+        <location filename="../src/callmonitor.cpp" line="79"/>
         <source> (Retry in %1 seconds ...)</source>
         <translation> (erneuter Versuch in %1 Sekunden ...)</translation>
     </message>
     <message>
-        <location filename="../src/callmonitor.cpp" line="111"/>
+        <location filename="../src/callmonitor.cpp" line="113"/>
         <source>Unknown command &apos;%1&apos;!</source>
         <translation>Unbekannter Befehl &apos;%1&apos;!</translation>
     </message>
@@ -55,74 +55,95 @@
 <context>
     <name>FritzCallIndicator</name>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="95"/>
-        <location filename="../src/fritzcallindicator.cpp" line="472"/>
+        <location filename="../src/fritzcallindicator.cpp" line="96"/>
+        <location filename="../src/fritzcallindicator.cpp" line="480"/>
         <source>Call history</source>
         <translation>Anrufliste</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="100"/>
+        <location filename="../src/fritzcallindicator.cpp" line="102"/>
+        <source>Test connection</source>
+        <translation>Verbindungstest</translation>
+    </message>
+    <message>
+        <location filename="../src/fritzcallindicator.cpp" line="107"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="105"/>
-        <location filename="../src/fritzcallindicator.cpp" line="581"/>
+        <location filename="../src/fritzcallindicator.cpp" line="112"/>
+        <location filename="../src/fritzcallindicator.cpp" line="609"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="110"/>
+        <location filename="../src/fritzcallindicator.cpp" line="117"/>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="174"/>
+        <location filename="../src/fritzcallindicator.cpp" line="182"/>
         <source>Connecting to &apos;%1:%2&apos; failed, because: &apos;%3&apos;</source>
         <translation>Verbindung zu &apos;%1:%2&apos; fehlgeschlagen, Fehler: &apos;%3&apos;</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="238"/>
+        <location filename="../src/fritzcallindicator.cpp" line="246"/>
         <source>Incoming call</source>
         <translation>Eingehender Anruf</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="240"/>
+        <location filename="../src/fritzcallindicator.cpp" line="248"/>
         <source>Incoming call to &apos;%1&apos;</source>
         <translation>Eingehender Anruf an &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="260"/>
+        <location filename="../src/fritzcallindicator.cpp" line="268"/>
         <source>Caller: &apos;%1&apos;</source>
         <translation>Anrufer: &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="482"/>
+        <location filename="../src/fritzcallindicator.cpp" line="490"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="485"/>
+        <location filename="../src/fritzcallindicator.cpp" line="493"/>
         <source>Time</source>
         <translation>Uhrzeit</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="487"/>
+        <location filename="../src/fritzcallindicator.cpp" line="495"/>
         <source>Name / Phone number</source>
         <translation>Name / Rufnummer</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="595"/>
+        <location filename="../src/fritzcallindicator.cpp" line="546"/>
+        <location filename="../src/fritzcallindicator.cpp" line="553"/>
+        <source>Connection test</source>
+        <translation>Verbindungstest</translation>
+    </message>
+    <message>
+        <location filename="../src/fritzcallindicator.cpp" line="547"/>
+        <source>Connection to &apos;%1:%2&apos; is alive.</source>
+        <translation>Verbindung zu &apos;%1:%2&apos; ist aktiv.</translation>
+    </message>
+    <message>
+        <location filename="../src/fritzcallindicator.cpp" line="554"/>
+        <source>Connection to &apos;%1:%2&apos; failed – reconnecting ...</source>
+        <translation>Verbindung zu &apos;%1:%2&apos; fehlgeschlagen - versuche erneut ...</translation>
+    </message>
+    <message>
+        <location filename="../src/fritzcallindicator.cpp" line="623"/>
         <source>License</source>
         <translation>Lizenz</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="598"/>
+        <location filename="../src/fritzcallindicator.cpp" line="626"/>
         <source>This application uses &lt;a href=&quot;https://invent.kde.org/frameworks/breeze-icons&quot;&gt;Breeze icons from KDE&lt;/a&gt;.</source>
         <translation>Diese Anwendung verwendet &lt;a href=&quot;https://invent.kde.org/frameworks/breeze-icons&quot;&gt;Breeze Symbole von KDE&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/fritzcallindicator.cpp" line="602"/>
+        <location filename="../src/fritzcallindicator.cpp" line="630"/>
         <source>Translations</source>
         <translation>Übersetzungen</translation>
     </message>
@@ -189,19 +210,19 @@
         <translation>Verzeichnis für die Vorwahlnummern nicht gefunden!</translation>
     </message>
     <message>
-        <location filename="../src/numberresolver.cpp" line="163"/>
-        <location filename="../src/numberresolver.cpp" line="192"/>
+        <location filename="../src/numberresolver.cpp" line="162"/>
+        <location filename="../src/numberresolver.cpp" line="201"/>
         <source>Unknown country</source>
         <translation>Unbekanntes Land</translation>
     </message>
     <message>
-        <location filename="../src/numberresolver.cpp" line="165"/>
-        <location filename="../src/numberresolver.cpp" line="222"/>
+        <location filename="../src/numberresolver.cpp" line="164"/>
+        <location filename="../src/numberresolver.cpp" line="231"/>
         <source>Unknown city</source>
         <translation>Unbekannter Ort</translation>
     </message>
     <message>
-        <location filename="../src/numberresolver.cpp" line="170"/>
+        <location filename="../src/numberresolver.cpp" line="169"/>
         <source>Number suppressed</source>
         <translation>Nummer unterdrückt</translation>
     </message>

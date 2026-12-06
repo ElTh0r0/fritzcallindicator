@@ -19,6 +19,7 @@ class CallMonitor : public QObject {
   void disconnectFrom() noexcept;
 
   void parseAndSignal(const QString &sLine);
+  void checkConnection();
 
  signals:
   void stateChanged(QAbstractSocket::SocketState state);
@@ -29,6 +30,8 @@ class CallMonitor : public QObject {
                     const QString &sCallee);
   void outgoingCall(unsigned connectionId, const QString &sCaller,
                     const QString &sCallee);
+
+  void connectionChecked(bool bAlive);
 
  private slots:
   void onError(QAbstractSocket::SocketError socketError);

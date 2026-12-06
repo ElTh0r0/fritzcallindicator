@@ -36,6 +36,7 @@ class FritzCallIndicator : public QObject {
  private slots:
   void showCallHistory();
   void onTrayIconActivated(QSystemTrayIcon::ActivationReason reason);
+  void onConnectionChecked(const bool bAlive);
 
  private:
   void createActions();
@@ -58,6 +59,7 @@ class FritzCallIndicator : public QObject {
   QStringList getCallHistory();
 
   QAction *m_pShowCallHistory;
+  QAction *m_pCheckConnection;
   QAction *m_pShowSettingsDialog;
   QAction *m_pShowInfoBox;
   QAction *m_pQuit;
