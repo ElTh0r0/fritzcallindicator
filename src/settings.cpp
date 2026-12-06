@@ -252,7 +252,7 @@ void Settings::setNotificationSound(const QString &sNotificationSound) {
 
 // ----------------------------------------------------------------------------
 
-QStringList Settings::getIgnoredCallers() const {
+const QStringList Settings::getIgnoredCallers() const {
   return m_settings.value(QStringLiteral("IgnoredCallers"), QStringList())
       .toStringList();
 }

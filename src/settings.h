@@ -34,7 +34,7 @@ class Settings : public QObject {
   bool isAutostartEnabled() const;
   QString getNotificationSound() const;
   void setNotificationSound(const QString& sNotificationSound);
-  QStringList getIgnoredCallers() const;
+  const QStringList getIgnoredCallers() const;
   void setIgnoredCallers(const QStringList& sListIgnoredCallers);
   uint getRequestTimeout() const;
 
