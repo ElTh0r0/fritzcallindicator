@@ -9,9 +9,12 @@
 #include <QEventLoop>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QTimer>
 #include <QUrl>
 
 #include "settings.h"
+
+const uint FritzSOAP::MAX_ATTEMPTS = 3;
 
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
@@ -61,19 +64,46 @@ QString FritzSOAP::sendRequest(const QString &service, const QString &action,
         authenticator->setPassword(Settings::instance()->getFritzPassword());
       });
 
-  QNetworkReply *reply = m_nam.post(request, envelope.toUtf8());
+  // Retry loop: At system startup the network may not be up yet
+  // (Wifi/DHCP still negotiating). Retry a few times with increasing delay.
+  for (uint attempt = 1; attempt <= MAX_ATTEMPTS; ++attempt) {
+    QNetworkReply *reply = m_nam.post(request, envelope.toUtf8());
 
-  QEventLoop loop;
-  QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
-  loop.exec();
+    QEventLoop loop;
+    QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
 
-  QString result;
-  if (reply->error() != QNetworkReply::NoError) {
-    qWarning() << "SOAP request failed:" << reply->errorString();
-  } else {
-    result = QString::fromUtf8(reply->readAll());
+    if (reply->error() == QNetworkReply::NoError) {
+      const QString result = QString::fromUtf8(reply->readAll());
+      reply->deleteLater();
+      return result;
+    }
+
+    // Only retry transient errors, not e.g. wrong credentials (401)
+    const bool bRetryable =
+        reply->error() == QNetworkReply::TimeoutError ||
+        reply->error() == QNetworkReply::OperationCanceledError ||
+        reply->error() == QNetworkReply::RemoteHostClosedError ||
+        reply->error() == QNetworkReply::TemporaryNetworkFailureError ||
+        reply->error() == QNetworkReply::NetworkSessionFailedError ||
+        reply->error() == QNetworkReply::ConnectionRefusedError ||
+        reply->error() == QNetworkReply::HostNotFoundError ||
+        reply->error() == QNetworkReply::UnknownNetworkError;
+
+    qWarning() << "SOAP request failed (attempt" << attempt << "/"
+               << MAX_ATTEMPTS << "):" << reply->errorString();
+
+    reply->deleteLater();
+
+    if (!bRetryable || attempt == MAX_ATTEMPTS) {
+      return {};
+    }
+
+    // Backoff: 2 s, 4 s, ... before the next attempt
+    QEventLoop wait;
+    QTimer::singleShot(2000 * attempt, &wait, &QEventLoop::quit);
+    wait.exec();
   }
 
-  reply->deleteLater();
-  return result;
+  return {};  // Not reached, keeps the compiler happy
 }

@@ -21,6 +21,7 @@ class FritzSOAP : public QObject {
  private:
   explicit FritzSOAP(QObject *pParent = nullptr);
   QNetworkAccessManager m_nam;
+  static const uint MAX_ATTEMPTS;
 };
 
 #endif  // FRITZSOAP_H_
