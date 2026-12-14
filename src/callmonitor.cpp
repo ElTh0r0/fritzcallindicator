@@ -67,22 +67,27 @@ void CallMonitor::reconnect() {
 inline bool isRetryableError(QTcpSocket::SocketError socketError) {
   return socketError == QTcpSocket::SocketError::ConnectionRefusedError ||
          socketError == QTcpSocket::SocketError::RemoteHostClosedError ||
-         socketError == QTcpSocket::SocketError::HostNotFoundError;
+         socketError == QTcpSocket::SocketError::HostNotFoundError ||
+         socketError == QTcpSocket::SocketError::SocketTimeoutError ||
+         socketError == QTcpSocket::SocketError::NetworkError;
+  ;
 }
 
 // ----------------------------------------------------------------------------
 // ----------------------------------------------------------------------------
 
 void CallMonitor::onError(QAbstractSocket::SocketError socketError) {
-  emit errorOccured(socketError,
-                    m_pSocket->errorString() +
-                        tr(" (Retry in %1 seconds ...)").arg(m_nRetryInterval));
-
   if (isRetryableError(socketError)) {
+    emit errorOccured(
+        socketError,
+        m_pSocket->errorString() +
+            tr(" (Retry in %1 seconds ...)").arg(m_nRetryInterval));
     QTimer::singleShot(m_nRetryInterval * 1000, this, [this] {
       if (m_pSocket->state() == QTcpSocket::SocketState::UnconnectedState)
         reconnect();
     });
+  } else {
+    emit errorOccured(socketError, m_pSocket->errorString());
   }
 }
 
