@@ -1,4 +1,4 @@
-fritzcallindicator (0.11.0-0ubuntu1) resolute; urgency=low
+fritzcallindicator (0.11.0-0ubuntu2) resolute; urgency=low
 
   [ Thorsten Roth ]
   * Option to show outgoing calls in the call history
