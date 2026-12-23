@@ -19,7 +19,9 @@
   <url type="homepage">https://github.com/ElTh0r0/fritzcallindicator</url>
   <url type="bugtracker">https://github.com/ElTh0r0/fritzcallindicator/issues</url>
   
-  <developer_name>Thorsten Roth</developer_name>
+  <developer id="io.github.elth0r0">
+    <name>Thorsten Roth</name>
+  </developer>
   
   <provides>
     <binary>fritzcallindicator</binary>
@@ -39,6 +41,19 @@
   </languages>
   
   <releases>
+    <release version="0.11.0" date="2026-12-23">
+      <description>
+        <p>Main changes:</p>
+        <ul>
+          <li>Option to show outgoing calls in the call history</li>
+          <li>Option to show rejected calls in the call history</li>
+          <li>Add connection check</li>
+          <li>Improvements: Reconnect on disconnect, socket timeouts and network errors. Add SOAP retry.</li>
+          <li>Read call history and phonebooks after connection was re-/established</li>
+          <li>Allow only one instance of the call history window</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.10.0" date="2026-11-08">
       <description>
         <p>Main changes:</p>

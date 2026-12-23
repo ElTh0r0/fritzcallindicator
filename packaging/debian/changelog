@@ -1,3 +1,16 @@
+fritzcallindicator (0.11.0-0ubuntu1) resolute; urgency=low
+
+  [ Thorsten Roth ]
+  * Option to show outgoing calls in the call history
+  * Option to show rejected calls in the call history
+  * Add connection check
+  * Improvements: Reconnect on disconnect, socket timeouts and network errors
+  * Add SOAP retry
+  * Read call history and phonebooks after connection was re-/established
+  * Allow only one instance of the call history window
+
+ -- Thorsten Roth <elthoro@gmx.de>  Wed, 23 Dec 2026 15:29:00 +0200
+
 fritzcallindicator (0.10.0-0ubuntu1) resolute; urgency=low
 
   [ Thorsten Roth ]

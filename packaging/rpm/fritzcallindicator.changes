@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec 23 15:29:00 UTC 2026 - elthoro@gmx.de 0.11.0
+
+- Option to show outgoing calls in the call history
+- Option to show rejected calls in the call history
+- Add connection check
+- Improvements: Reconnect on disconnect, socket timeouts and network errors
+- Add SOAP retry
+- Read call history and phonebooks after connection was re-/established
+- Allow only one instance of the call history window
+
+-------------------------------------------------------------------
 Sun Nov 08 16:22:00 UTC 2026 - elthoro@gmx.de 0.10.0
 
 - Show call history on click on tray
